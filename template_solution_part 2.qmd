@@ -245,10 +245,11 @@ setdiff(unique(ilo_all$Country_code), unique(df_ilo$ref_area))
 setdiff(unique(df_ilo$ref_area), unique(ilo_all$Country_code))
 
 # Invalid country code: our error message instead of a crash
-tryCatch(
+error_ilo <- tryCatch(
   get_ilodata(country = "XXX", year_from = 2023, year_to = 2023),
   error = function(e) conditionMessage(e)
 )
+error_ilo
 ```
 
 Without a country, our function returns data for
